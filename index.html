@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080910" id="theme-meta">
+<title>The Investor – הרשמה לאירוע</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+:root {
+  --bg:          #080910;
+  --bg-card:     #0E1119;
+  --bg-input:    #13161F;
+  --bg-input-f:  #181C28;
+  --bg-elevated: #1A1E2C;
+  --bdr:         rgba(212,168,67,0.16);
+  --bdr-hover:   rgba(212,168,67,0.38);
+  --bdr-focus:   rgba(212,168,67,0.70);
+  --bdr-subtle:  rgba(255,255,255,0.07);
+  --gold:        #D4A843;
+  --gold-bright: #F0C85A;
+  --gold-dim:    rgba(212,168,67,0.10);
+  --gold-glow:   rgba(212,168,67,0.22);
+  --text:        #F0EDE6;
+  --text-soft:   #C8C4BC;
+  --text-muted:  #8E8B85;
+  --text-dim:    #4A4844;
+  --error:       #FF6B6B;
+  --error-bg:    rgba(255,107,107,0.10);
+  --error-bdr:   rgba(255,107,107,0.35);
+  --success:     #4ADE80;
+  --success-bg:  rgba(74,222,128,0.08);
+  --success-bdr: rgba(74,222,128,0.30);
+  --info-bg:     rgba(96,165,250,0.08);
+  --info-bdr:    rgba(96,165,250,0.25);
+  --info-text:   #93C5FD;
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:24px; --r-pill:100px;
+  --t-fast:0.15s ease; --t-base:0.22s cubic-bezier(0.4,0,0.2,1); --t-slow:0.35s cubic-bezier(0.4,0,0.2,1);
+  --shadow-card: 0 0 0 1px rgba(255,255,255,0.04), 0 20px 60px rgba(0,0,0,0.70), 0 4px 16px rgba(0,0,0,0.50);
+  --shadow-input-focus: 0 0 0 3px rgba(212,168,67,0.18);
+  --shadow-btn-p: 0 4px 20px rgba(212,168,67,0.30), 0 2px 8px rgba(0,0,0,0.40);
+  --shadow-btn-h: 0 8px 32px rgba(212,168,67,0.42), 0 4px 12px rgba(0,0,0,0.40);
+  --btn-p-bg:    linear-gradient(135deg,#D4A843 0%,#B88B2C 50%,#C99E3A 100%);
+  --btn-p-hover: linear-gradient(135deg,#F0C85A 0%,#D4A843 100%);
+  --btn-p-text:  #060710;
+  --cf-bg:       rgba(0,0,0,0.25);
+  --h1-grad:     linear-gradient(130deg,var(--gold) 0%,var(--gold-bright) 55%,var(--gold) 100%);
+  --orb1:        rgba(212,168,67,0.12);
+  --orb2:        rgba(60,80,200,0.12);
+  --grid:        rgba(255,255,255,0.018);
+  --scroll:      rgba(255,255,255,0.10);
+  --toast-err:   rgba(220,40,40,0.94);
+  --toast-ok:    rgba(30,140,80,0.94);
+  --ev-stripe:   #D4A843;
+}
+
+html.light {
+  --bg:          #F4F1EC;
+  --bg-card:     #FFFFFF;
+  --bg-input:    #F9F7F4;
+  --bg-input-f:  #FFFFFF;
+  --bg-elevated: #EEE9E1;
+  --bdr:         rgba(180,140,60,0.28);
+  --bdr-hover:   rgba(180,140,60,0.50);
+  --bdr-focus:   rgba(180,140,60,0.80);
+  --bdr-subtle:  rgba(0,0,0,0.08);
+  --gold:        #B8892A;
+  --gold-bright: #9A7020;
+  --gold-dim:    rgba(180,140,60,0.10);
+  --gold-glow:   rgba(180,140,60,0.18);
+  --text:        #1A1710;
+  --text-soft:   #3D3828;
+  --text-muted:  #6B6452;
+  --text-dim:    #A89E88;
+  --error:       #C0392B;
+  --error-bg:    rgba(192,57,43,0.07);
+  --error-bdr:   rgba(192,57,43,0.28);
+  --success:     #1A7A42;
+  --success-bg:  rgba(26,122,66,0.08);
+  --success-bdr: rgba(26,122,66,0.28);
+  --info-bg:     rgba(30,100,200,0.06);
+  --info-bdr:    rgba(30,100,200,0.20);
+  --info-text:   #1E5CB8;
+  --shadow-card: 0 0 0 1px rgba(0,0,0,0.06), 0 20px 60px rgba(0,0,0,0.10), 0 4px 16px rgba(0,0,0,0.07);
+  --shadow-input-focus: 0 0 0 3px rgba(180,140,60,0.15);
+  --shadow-btn-p: 0 4px 20px rgba(180,140,60,0.22), 0 2px 8px rgba(0,0,0,0.15);
+  --shadow-btn-h: 0 8px 32px rgba(180,140,60,0.32), 0 4px 12px rgba(0,0,0,0.15);
+  --btn-p-bg:    linear-gradient(135deg,#B8892A 0%,#9A7020 50%,#B08028 100%);
+  --btn-p-hover: linear-gradient(135deg,#C8920A 0%,#B8892A 100%);
+  --btn-p-text:  #ffffff;
+  --cf-bg:       rgba(0,0,0,0.03);
+  --h1-grad:     linear-gradient(130deg,#9A7020 0%,#C8920A 55%,#9A7020 100%);
+  --orb1:        rgba(180,140,60,0.18);
+  --orb2:        rgba(100,130,220,0.10);
+  --grid:        rgba(0,0,0,0.04);
+  --scroll:      rgba(0,0,0,0.15);
+  --toast-err:   rgba(180,30,30,0.94);
+  --toast-ok:    rgba(20,120,60,0.94);
+  --ev-stripe:   #B8892A;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  direction: rtl; text-align: right;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; min-height: 100dvh;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.theme-toggle {
+  position: fixed; top: 16px; left: 16px; z-index: 9000;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--bg-elevated); border: 1.5px solid var(--bdr-subtle);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text-muted);
+  transition: var(--t-base); box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+.theme-toggle:hover { border-color: var(--gold); color: var(--gold); transform: scale(1.08); }
+.ico-moon { display: block; }
+.ico-sun  { display: none; }
+html.light .ico-moon { display: none; }
+html.light .ico-sun  { display: block; }
+
+.bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg-orb   { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.55; }
+html.light .bg-orb { opacity: 0.45; }
+.bg-orb-1 { width:600px; height:600px; top:-200px; right:-100px; background:radial-gradient(circle,var(--orb1) 0%,transparent 70%); }
+.bg-orb-2 { width:500px; height:500px; bottom:-150px; left:-100px; background:radial-gradient(circle,var(--orb2) 0%,transparent 70%); }
+.bg-orb-3 { width:350px; height:350px; top:40%; left:50%; transform:translate(-50%,-50%); background:radial-gradient(circle,rgba(212,168,67,0.04) 0%,transparent 70%); }
+.bg-grid  { position:absolute; inset:0; background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:60px 60px; mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 100%); }
+
+.page { position:relative; z-index:1; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; align-items:center; padding:0 clamp(16px,4vw,32px) clamp(60px,10vw,100px); }
+.hdr { width:100%; max-width:640px; padding:clamp(36px,6vw,64px) 0 clamp(28px,4vw,44px); display:flex; flex-direction:column; align-items:center; gap:clamp(12px,2vw,18px); animation:fadeDown 0.7s ease both; }
+.brand-pill { display:inline-flex; align-items:center; gap:9px; padding:6px 18px; border-radius:var(--r-pill); border:1px solid var(--bdr); background:rgba(212,168,67,0.07); font-size:11px; font-weight:800; letter-spacing:0.20em; text-transform:uppercase; color:var(--gold); }
+.brand-pill svg { flex-shrink:0; }
+h1 { font-family:'Open Sans',sans-serif; font-size:clamp(1.75rem,5.5vw,3rem); font-weight:900; color:var(--text); letter-spacing:-0.025em; line-height:1.12; text-align:center; }
+h1 .grad { background:var(--h1-grad); background-size:200% 100%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:shimmer-text 4s ease infinite; }
+.hdr-sub { font-size:clamp(13px,2.2vw,15px); color:var(--text-muted); text-align:center; max-width:400px; line-height:1.75; }
+
+.card { width:100%; max-width:620px; background:var(--bg-card); border:1px solid var(--bdr-subtle); border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--shadow-card); animation:fadeUp 0.65s 0.18s ease both; position:relative; }
+.card::before { content:''; position:absolute; top:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:0.5; }
+
+.fb { padding:clamp(20px,4vw,28px) clamp(20px,5vw,36px) clamp(24px,5vw,36px); }
+
+/* ════════════════════════════════════════════════════
+   EVENT HERO
+════════════════════════════════════════════════════ */
+.ev-hero { background:var(--bg-elevated); border:1.5px solid var(--bdr); border-radius:var(--r-md); padding:clamp(16px,3.5vw,22px) clamp(18px,4vw,26px); margin-bottom:clamp(22px,4vw,30px); position:relative; overflow:hidden; display:flex; align-items:stretch; gap:clamp(14px,3vw,20px); }
+.ev-hero::after { content:''; position:absolute; right:0; top:0; bottom:0; width:3px; background:var(--ev-stripe); border-radius:0 var(--r-md) var(--r-md) 0; }
+.ev-hero-date { flex-shrink:0; width:64px; text-align:center; background:var(--bg-input); border:1px solid var(--bdr); border-radius:var(--r-sm); padding:10px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
+.ev-hero-day { font-size:26px; font-weight:800; color:var(--gold); line-height:1; }
+.ev-hero-mon { font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; }
+.ev-hero-wd  { font-size:10px; font-weight:600; color:var(--text-dim); margin-top:2px; }
+.ev-hero-info { flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:8px; }
+.ev-hero-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ev-hero-type { flex-shrink:0; font-size:11px; font-weight:800; padding:4px 11px; border-radius:var(--r-pill); display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.ev-hero-type.t-webinar { background:rgba(96,165,250,0.10); color:var(--info-text); border:1px solid var(--info-bdr); }
+.ev-hero-type.t-event   { background:rgba(212,168,67,0.10); color:var(--gold-bright); border:1px solid rgba(212,168,67,0.28); }
+.ev-hero-name { font-size:clamp(15px,3vw,18px); font-weight:800; color:var(--text); line-height:1.35; }
+.ev-hero-time { display:flex; align-items:center; gap:7px; font-size:13px; font-weight:700; color:var(--text-muted); direction:ltr; justify-content:flex-end; flex-wrap:wrap; }
+.ev-hero-time svg { color:var(--gold); flex-shrink:0; }
+.ev-hero-time .ev-hero-fulldate { color:var(--text-soft); font-weight:600; }
+.ev-hero-time .ev-hero-sep { color:var(--text-dim); }
+
+.sec-hd { margin-bottom:24px; }
+.sec-title { font-family:'Open Sans',sans-serif; font-size:clamp(16px,3vw,20px); font-weight:700; color:var(--text); line-height:1.2; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.sec-sub   { font-size:clamp(12px,2vw,13.5px); color:var(--text-muted); margin-top:6px; line-height:1.70; }
+.fields    { display:flex; flex-direction:column; gap:clamp(14px,3vw,20px); }
+.frow      { display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,2vw,16px); }
+.field     { display:flex; flex-direction:column; gap:6px; }
+label { font-size:12px; font-weight:700; color:var(--text-soft); letter-spacing:0.07em; display:flex; align-items:center; gap:6px; direction:rtl; text-align:right; line-height:1; }
+label .req  { color:var(--gold-bright); font-size:14px; line-height:0.8; }
+input[type="text"], input[type="email"], input[type="tel"], textarea { width:100%; padding:clamp(11px,2vw,14px) clamp(13px,2vw,16px); background:var(--bg-input); border:1.5px solid rgba(255,255,255,0.09); border-radius:var(--r-sm); color:var(--text); font-family:'Open Sans',sans-serif; font-size:clamp(14px,2.5vw,15px); outline:none; transition:border-color var(--t-base),background var(--t-base),box-shadow var(--t-base); -webkit-appearance:none; appearance:none; min-height:48px; direction:rtl; text-align:right; }
+html.light input[type="text"], html.light input[type="email"], html.light input[type="tel"], html.light textarea { border-color:rgba(0,0,0,0.10); }
+input::placeholder, textarea::placeholder { color:var(--text-dim); direction:rtl; text-align:right; }
+input:hover:not(:disabled), textarea:hover:not(:disabled) { border-color:rgba(255,255,255,0.16); background:var(--bg-input-f); }
+html.light input:hover:not(:disabled), html.light textarea:hover:not(:disabled) { border-color:rgba(0,0,0,0.18); }
+input:focus, textarea:focus { border-color:var(--gold); background:var(--bg-input-f); box-shadow:var(--shadow-input-focus); color:var(--text); }
+input:disabled { opacity:0.55; cursor:not-allowed; }
+input.is-err, textarea.is-err { border-color:var(--error) !important; box-shadow:0 0 0 3px rgba(255,107,107,0.12) !important; }
+.iw { position:relative; }
+.iw .ico { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none; display:flex; }
+.iw input { padding-left:40px; }
+.ferr { font-size:11.5px; color:var(--error); direction:rtl; min-height:16px; line-height:1.3; display:flex; align-items:center; gap:4px; }
+.dvd { height:1px; background:linear-gradient(90deg,transparent,var(--bdr-subtle) 30%,var(--bdr-subtle) 70%,transparent); margin:clamp(20px,4vw,28px) 0; }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:clamp(11px,2vw,14px) clamp(18px,3vw,26px); border-radius:var(--r-sm); font-family:'Open Sans',sans-serif; font-size:clamp(13px,2.5vw,15px); font-weight:800; cursor:pointer; border:none; transition:var(--t-base); white-space:nowrap; user-select:none; min-height:48px; }
+.btn-p { background:var(--btn-p-bg); color:var(--btn-p-text); box-shadow:var(--shadow-btn-p); letter-spacing:0.02em; }
+.btn-p:hover:not(:disabled) { background:var(--btn-p-hover); transform:translateY(-2px); box-shadow:var(--shadow-btn-h); }
+.btn-p:active:not(:disabled) { transform:translateY(0); }
+.btn-p:disabled { opacity:0.40; cursor:not-allowed; transform:none !important; box-shadow:none; }
+.btn-o { background:transparent; border:1.5px solid rgba(255,255,255,0.12); color:var(--text-soft); }
+html.light .btn-o { border-color:rgba(0,0,0,0.14); }
+.btn-o:hover { border-color:var(--gold); color:var(--gold-bright); background:var(--gold-dim); }
+.btn-full { width:100%; }
+.btn-lg   { padding:clamp(13px,2.5vw,16px) clamp(24px,4vw,36px); font-size:clamp(14px,2.5vw,16px); }
+.spin { width:17px; height:17px; border:2px solid rgba(0,0,0,0.20); border-top-color:currentColor; border-radius:50%; animation:rotate 0.65s linear infinite; }
+
+.cf { padding:clamp(14px,3vw,20px) clamp(20px,5vw,36px); border-top:1px solid var(--bdr-subtle); background:var(--cf-bg); display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.cf-note { font-size:12px; color:var(--text-muted); display:flex; align-items:center; gap:7px; line-height:1.4; }
+.cf-note svg { flex-shrink:0; color:var(--text-dim); }
+
+.ntf { padding:12px 15px; border-radius:var(--r-sm); font-size:13px; line-height:1.60; display:flex; align-items:flex-start; gap:10px; animation:fadeIn 0.25s ease; direction:rtl; }
+.ntf svg { flex-shrink:0; margin-top:1px; }
+.ntf-info    { background:var(--info-bg);    border:1px solid var(--info-bdr);    color:var(--info-text); }
+
+#toast { position:fixed; top:20px; left:50%; transform:translateX(-50%) translateY(-12px); z-index:9999; opacity:0; pointer-events:none; transition:all 0.30s cubic-bezier(0.34,1.56,0.64,1); }
+#toast.show { opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto; }
+.ti { padding:13px 22px; border-radius:var(--r-pill); font-family:'Open Sans',sans-serif; font-size:14px; font-weight:700; display:flex; align-items:center; gap:9px; box-shadow:0 12px 40px rgba(0,0,0,0.50); backdrop-filter:blur(16px); white-space:nowrap; }
+.ti-err { background:var(--toast-err); color:#fff; border:1px solid rgba(255,100,100,0.30); }
+.ti-ok  { background:var(--toast-ok);  color:#fff; border:1px solid rgba(74,222,128,0.30); }
+
+.ev-suc { padding:clamp(48px,8vw,72px) clamp(20px,5vw,40px); display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center; animation:fadeIn 0.5s ease both; }
+.suc-ring { width:76px; height:76px; border-radius:50%; background:var(--success-bg); border:2px solid var(--success-bdr); display:flex; align-items:center; justify-content:center; animation:scaleIn 0.55s 0.1s cubic-bezier(0.34,1.56,0.64,1) both; position:relative; }
+.suc-ring::after { content:''; position:absolute; inset:-8px; border-radius:50%; border:1px solid var(--success-bdr); opacity:0.4; animation:pulseRing 2s ease infinite; }
+.suc-ring svg { color:var(--success); }
+.suc-title { font-family:'Open Sans',sans-serif; font-size:clamp(20px,4vw,26px); font-weight:900; color:var(--text); }
+.suc-sub { font-size:clamp(13px,2.5vw,15px); color:var(--text-muted); line-height:1.75; max-width:380px; }
+.channels { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center; }
+.ch-badge { display:inline-flex; align-items:center; gap:7px; padding:7px 14px; border-radius:var(--r-pill); font-size:12px; font-weight:700; border:1px solid var(--bdr-subtle); background:var(--bg-elevated); color:var(--text-muted); }
+.ch-badge.email { border-color:rgba(96,165,250,0.3); color:var(--info-text); background:var(--info-bg); }
+.ch-badge.wa { border-color:rgba(74,222,128,0.3); color:var(--success); background:var(--success-bg); }
+.ev-suc-card { background:var(--bg-elevated); border:1px solid var(--bdr-subtle); border-radius:var(--r-md); padding:clamp(16px,3vw,22px) clamp(18px,4vw,28px); width:100%; max-width:380px; text-align:right; }
+.ev-suc-card-title { font-size:13px; font-weight:800; color:var(--text-soft); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+.ev-suc-row { font-size:13px; color:var(--text-muted); line-height:2.1; display:flex; flex-direction:column; }
+.ev-suc-row strong { color:var(--text); font-weight:700; }
+.ev-suc-chip { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--gold); padding:5px 14px; border-radius:var(--r-pill); background:rgba(212,168,67,0.08); border:1px solid rgba(212,168,67,0.22); margin-top:4px; width:fit-content; }
+
+/* ════════════════════════════════════════════════════
+   CUSTOM SELECT (cs-)
+════════════════════════════════════════════════════ */
+.cs-w { position:relative; }
+.cs-t { width:100%; padding:clamp(11px,2vw,14px) clamp(13px,2vw,16px); background:var(--bg-input); border:1.5px solid rgba(255,255,255,0.09); border-radius:var(--r-sm); color:var(--text-muted); font-family:'Open Sans',sans-serif; font-size:clamp(14px,2.5vw,15px); direction:rtl; text-align:right; cursor:pointer; display:flex; align-items:center; justify-content:space-between; transition:var(--t-base); user-select:none; min-height:48px; gap:10px; }
+html.light .cs-t { border-color:rgba(0,0,0,0.10); }
+.cs-t:hover { border-color:rgba(255,255,255,0.16); background:var(--bg-input-f); }
+.cs-t.open { border-color:var(--gold); background:var(--bg-input-f); border-bottom-left-radius:0; border-bottom-right-radius:0; box-shadow:var(--shadow-input-focus); }
+.cs-t .cs-ph { color:var(--text-dim); }
+.cs-t .cs-v { color:var(--text); font-weight:600; }
+.cs-t .arr { flex-shrink:0; color:var(--text-muted); transition:var(--t-base); }
+.cs-t.open .arr { transform:rotate(180deg); color:var(--gold); }
+.cs-t.is-err { border-color:var(--error) !important; box-shadow:0 0 0 3px rgba(255,107,107,0.12) !important; }
+.cs-dd { position:absolute; top:100%; left:0; right:0; z-index:200; background:var(--bg-input-f); border:1.5px solid var(--gold); border-top:none; border-bottom-left-radius:var(--r-sm); border-bottom-right-radius:var(--r-sm); max-height:340px; overflow:hidden; box-shadow:0 16px 48px rgba(0,0,0,0.55); display:flex; flex-direction:column; }
+.cs-sh-w { padding:10px; border-bottom:1px solid var(--bdr-subtle); position:relative; flex-shrink:0; }
+.cs-sh { width:100%; padding:9px 14px 9px 36px; background:var(--bg-elevated); border:1.5px solid rgba(255,255,255,0.09); border-radius:6px; color:var(--text); font-family:'Open Sans',sans-serif; font-size:14px; direction:rtl; text-align:right; outline:none; transition:var(--t-base); min-height:auto; }
+html.light .cs-sh { border-color:rgba(0,0,0,0.10); }
+.cs-sh:focus { border-color:var(--gold); }
+.cs-sh::placeholder { color:var(--text-dim); }
+.cs-sh-ico { position:absolute; left:22px; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none; }
+.cs-list { overflow-y:auto; flex:1; scrollbar-width:thin; scrollbar-color:var(--bdr) transparent; }
+.cs-item { padding:11px 16px; cursor:pointer; transition:background var(--t-fast); display:flex; align-items:center; justify-content:space-between; font-size:14px; direction:rtl; gap:10px; min-height:44px; color:var(--text-soft); }
+.cs-item:hover { background:rgba(212,168,67,0.06); color:var(--text); }
+.cs-item.sel { background:rgba(212,168,67,0.10); color:var(--gold-bright); font-weight:700; }
+.cs-item:not(:last-child) { border-bottom:1px solid var(--bdr-subtle); }
+.cs-empty { padding:20px; text-align:center; color:var(--text-dim); font-size:13px; }
+.cs-loading { padding:24px; text-align:center; color:var(--text-muted); font-size:13px; display:flex; align-items:center; justify-content:center; gap:10px; }
+.cs-loading .spin { width:14px; height:14px; border-color:rgba(212,168,67,0.25); border-top-color:var(--gold); flex-shrink:0; }
+.cs-error { padding:18px; text-align:center; color:var(--error); font-size:13px; line-height:1.6; }
+.cs-other-btn { padding:11px 16px; border-top:1px solid var(--bdr-subtle); cursor:pointer; display:flex; align-items:center; gap:9px; font-size:13px; font-weight:600; color:var(--text-muted); transition:var(--t-fast); flex-shrink:0; }
+.cs-other-btn:hover { color:var(--gold); background:rgba(212,168,67,0.05); }
+.cs-other-btn svg { flex-shrink:0; }
+.cs-other-wrap { display:none; margin-top:10px; animation:fadeUp 0.25s ease both; }
+
+@media (max-width:900px) { .card { border-radius:var(--r-lg); } }
+@media (max-width:540px) {
+  .card { border-radius:0; border-left:none; border-right:none; border-top:1px solid var(--bdr-subtle); border-bottom:1px solid var(--bdr-subtle); }
+  .card::before { left:0; right:0; }
+  .frow { grid-template-columns:1fr; }
+  .cf { flex-direction:column-reverse; align-items:stretch; } .cf-note { justify-content:center; }
+  .btn-full-mob { width:100%; }
+  .page { padding-left:0; padding-right:0; } .hdr { padding-left:16px; padding-right:16px; }
+}
+@media (max-width:360px) { h1 { font-size:1.5rem; } }
+@media (max-height:500px) and (orientation:landscape) { .hdr { padding-top:20px; padding-bottom:16px; gap:8px; } }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; } }
+
+@keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes rotate { to{transform:rotate(360deg)} }
+@keyframes scaleIn { from{opacity:0;transform:scale(0.4)} to{opacity:1;transform:scale(1)} }
+@keyframes pulseRing { 0%,100%{opacity:0.4;transform:scale(1)} 50%{opacity:0;transform:scale(1.25)} }
+@keyframes shimmer-text { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--scroll); border-radius:3px; }
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()" title="החלף מצב תצוגה" aria-label="החלף מצב תצוגה">
+  <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+</button>
+
+<div id="toast"><div id="ti" class="ti ti-err"></div></div>
+
+<div class="bg-layer">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="bg-grid"></div>
+</div>
+
+<div class="page">
+  <header class="hdr">
+    <div class="brand-pill">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 4v4M16 4v4M2 10h20"/></svg>
+      <span id="hdr-pill-text">EVENTS</span>
+    </div>
+    <h1>הרשמה ל<span class="grad" id="hdr-type">אירוע</span></h1>
+    <p class="hdr-sub">השאירו פרטים — נשמח לראותכם.</p>
+  </header>
+
+  <div class="card">
+
+    <!-- STEP 1 — REGISTRATION FORM -->
+    <form id="step-form" onsubmit="event.preventDefault(); submitEventForm();">
+      <div class="fb">
+
+        <!-- Event hero -->
+        <div class="ev-hero" id="ev-hero">
+          <div class="ev-hero-date" id="ev-hero-date" style="display:none">
+            <div class="ev-hero-day"  id="ev-hero-day"></div>
+            <div class="ev-hero-mon"  id="ev-hero-mon"></div>
+            <div class="ev-hero-wd"   id="ev-hero-wd"></div>
+          </div>
+          <div class="ev-hero-info">
+            <div class="ev-hero-top">
+              <span class="ev-hero-type" id="ev-hero-type">—</span>
+            </div>
+            <div class="ev-hero-name" id="ev-hero-name">—</div>
+            <div class="ev-hero-time" id="ev-hero-time" style="display:none">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="ev-hero-time-text"></span>
+              <span class="ev-hero-sep" id="ev-hero-sep" style="display:none">·</span>
+              <span class="ev-hero-fulldate" id="ev-hero-fulldate"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-hd">
+          <div class="sec-title">פרטי הנרשם</div>
+          <p class="sec-sub">הפרטים יופיעו על תג השם שלכם באירוע.</p>
+        </div>
+
+        <div class="fields">
+          <div class="frow">
+            <div class="field">
+              <label for="ev-first">שם פרטי <span class="req">*</span></label>
+              <input type="text" id="ev-first" placeholder="ישראל" autocomplete="given-name">
+              <div class="ferr" id="ev-err-first"></div>
+            </div>
+            <div class="field">
+              <label for="ev-last">שם משפחה <span class="req">*</span></label>
+              <input type="text" id="ev-last" placeholder="ישראלי" autocomplete="family-name">
+              <div class="ferr" id="ev-err-last"></div>
+            </div>
+          </div>
+
+          <div class="frow">
+            <!-- ★ ORGANIZATION DROPDOWN — populated from WH_EVENT_INIT -->
+            <div class="field">
+              <label>שם הארגון / חברה <span class="req">*</span></label>
+              <div class="cs-w" id="org-w">
+                <div class="cs-t" id="org-t" onclick="toggleOrg()" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+                  <span id="org-d" class="cs-ph">בחרו ארגון...</span>
+                  <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="cs-dd" id="org-dd" style="display:none" role="listbox">
+                  <div class="cs-loading" id="org-loading">
+                    <div class="spin"></div>
+                    <span>טוען ארגונים...</span>
+                  </div>
+                  <div class="cs-error" id="org-error" style="display:none">
+                    לא ניתן לטעון את הרשימה. תוכלו להזין ארגון באופן ידני למטה.
+                  </div>
+                  <div id="org-content" style="display:none;flex-direction:column;overflow:hidden;flex:1;">
+                    <div class="cs-sh-w">
+                      <svg class="cs-sh-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      <input class="cs-sh" id="org-sh" type="text" placeholder="חיפוש ארגון..." oninput="renderOrgList()" autocomplete="off">
+                    </div>
+                    <div class="cs-list" id="org-list"></div>
+                  </div>
+                  <div class="cs-other-btn" onclick="pickOrgOther()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    אחר (הזנה ידנית)
+                  </div>
+                </div>
+              </div>
+              <div id="org-other-wrap" class="cs-other-wrap">
+                <input type="text" id="org-other-text" placeholder="הקלידו את שם הארגון...">
+              </div>
+              <div class="ferr" id="ev-err-org"></div>
+            </div>
+
+            <div class="field">
+              <label>תפקיד <span class="req">*</span></label>
+              <div class="cs-w" id="rl-w">
+                <div class="cs-t" id="rl-t" onclick="toggleRL()" tabindex="0" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+                  <span id="rl-d" class="cs-ph">בחרו תפקיד...</span>
+                  <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="cs-dd" id="rl-dd" style="display:none" role="listbox">
+                  <div id="rl-list"></div>
+                  <div class="cs-other-btn" onclick="pickRLOther()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    אחר (הזנה ידנית)
+                  </div>
+                </div>
+              </div>
+              <div id="rl-other-wrap" class="cs-other-wrap">
+                <input type="text" id="rl-other-text" placeholder="הקלידו את התפקיד...">
+              </div>
+              <div class="ferr" id="ev-err-role"></div>
+            </div>
+          </div>
+
+          <div class="dvd"></div>
+
+          <div class="sec-hd" style="margin-bottom:16px">
+            <div class="sec-title">פרטי התקשורת</div>
+            <p class="sec-sub">לשליחת אישור הרשמה ו-QR Code לכניסה.</p>
+          </div>
+
+          <div class="frow">
+            <div class="field">
+              <label for="ev-email">אימייל <span class="req">*</span></label>
+              <div class="iw">
+                <span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg></span>
+                <input type="email" id="ev-email" placeholder="your@email.com" autocomplete="email" style="direction:ltr;text-align:left;">
+              </div>
+              <div class="ferr" id="ev-err-email"></div>
+            </div>
+            <div class="field">
+              <label for="ev-phone">טלפון נייד <span class="req">*</span></label>
+              <div class="iw">
+                <span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.83a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                <input type="tel" id="ev-phone" placeholder="050-0000000" autocomplete="tel">
+              </div>
+              <div class="ferr" id="ev-err-phone"></div>
+            </div>
+          </div>
+
+          <input type="text" id="hp-website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true">
+          <input type="hidden" id="event-record-id" name="recordId" value="">
+
+          <div class="ntf ntf-info" id="qr-notice" style="display:none">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>אישור הרשמה ו-QR Code לכניסה יישלחו אליכם לאימייל ולוואטסאפ.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cf">
+        <span class="cf-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>הפרטים שלכם שמורים ומאובטחים</span>
+        <button type="submit" class="btn btn-p btn-lg btn-full-mob" id="ev-submit-btn"><span>אשר רישום לאירוע</span></button>
+      </div>
+    </form>
+
+    <!-- STEP 2 — SUCCESS -->
+    <div id="step-success" style="display:none">
+      <div class="ev-suc">
+        <div class="suc-ring"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="suc-title">נרשמת בהצלחה! 🎉</div>
+        <p class="suc-sub">הרישום שלך אושר. פרטים נוספים יישלחו אליך בקרוב.</p>
+        <div class="channels">
+          <span class="ch-badge email"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg> נשלח לאימייל</span>
+          <span class="ch-badge wa"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652c1.746.943 3.71 1.444 5.71 1.447h.006c6.585 0 11.946-5.336 11.949-11.896 0-3.176-1.24-6.165-3.48-8.45z"/></svg> נשלח לוואטסאפ</span>
+        </div>
+        <div class="ev-suc-card">
+          <div class="ev-suc-card-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 4v4M16 4v4M2 10h20"/></svg> פרטי הרישום</div>
+          <div class="ev-suc-row">
+            <span><strong id="fin-name">–</strong></span>
+            <span id="fin-org" style="color:var(--text-muted)">–</span>
+            <span class="ev-suc-chip" id="fin-event"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 4v4M16 4v4M2 10h20"/></svg> <span id="fin-event-name"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ╔══════════════════════════════════════════════════════════╗
+   ║   ⚙️  ערוך את פרטי האירוע כאן — זה כל מה שצריך לשנות      ║
+   ╚══════════════════════════════════════════════════════════╝ */
+const EVENT = {
+  name:     'עדן ושירה בדיקה- וובינר',
+  type:     'וובינר',
+  date:     '02.08.2026',
+  startH:   '11:00',
+  endH:     '12:00',
+  recordId: '7bfa237e-bc60-4f36-ae37-8fc5c7ff5dd8'
+};
+/* ══════════════════════════════════════════════════════════ */
+
+/* ───────── Webhooks ───────── */
+const WH_EVENT_INIT = 'https://hook.eu1.make.com/sfsyemmbqaz2oml215bu467mqupoke2b'; // page-load
+const WH_EVENT      = 'https://hook.eu1.make.com/nwsqemsppcmrz1aadag23uoh7zdcfnqx'; // submit
+const FETCH_TIMEOUT_MS = 15000;
+
+window.eventInitResponse = null;
+
+/* ───────── Helpers ───────── */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const isPhone = v => /^[\d\s\-+()]{7,15}$/.test(v);
+const fmtDay      = dt => dt ? dt.toLocaleDateString('he-IL',{day:'numeric'})                                : '';
+const fmtMonth    = dt => dt ? dt.toLocaleDateString('he-IL',{month:'short'})                                : '';
+const fmtWeekday  = dt => dt ? dt.toLocaleDateString('he-IL',{weekday:'short'})                              : '';
+const fmtFullDate = dt => dt ? dt.toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'})    : '';
+
+function parseEventDate(s){
+  if (!s) return null;
+  s = String(s).trim();
+  if (!s) return null;
+  let m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+  if (m){
+    let [, d, mo, y] = m;
+    if (y.length === 2) y = '20' + y;
+    const dt = new Date(parseInt(y), parseInt(mo)-1, parseInt(d));
+    if (!isNaN(dt.getTime()) && dt.getDate() === parseInt(d)) return dt;
+  }
+  m = s.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
+  if (m){
+    const dt = new Date(parseInt(m[1]), parseInt(m[2])-1, parseInt(m[3]));
+    if (!isNaN(dt.getTime()) && dt.getDate() === parseInt(m[3])) return dt;
+  }
+  const dt = new Date(s);
+  return isNaN(dt.getTime()) ? null : dt;
+}
+
+/* ───────── Theme ───────── */
+function applyTheme(t){
+  const h = document.documentElement;
+  h.classList.toggle('light', t==='light');
+  h.classList.toggle('dark',  t!=='light');
+  document.getElementById('theme-meta').content = t==='light' ? '#F4F1EC' : '#080910';
+}
+function toggleTheme(){
+  const next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+  applyTheme(next);
+  try { localStorage.setItem('investor-theme', next); } catch(e){}
+}
+try {
+  const saved = localStorage.getItem('investor-theme');
+  if (saved === 'light' || saved === 'dark') applyTheme(saved);
+} catch(e){}
+
+/* ───────── Toast ───────── */
+let _tt;
+function showToast(msg, type='err'){
+  const el = document.getElementById('toast'), ti = document.getElementById('ti');
+  ti.className = 'ti ti-' + type;
+  ti.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(_tt);
+  _tt = setTimeout(() => el.classList.remove('show'), 4200);
+}
+function setBtnLoading(btn, loading, label=''){
+  if (loading){ btn._orig = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<div class="spin"></div>'; }
+  else { btn.disabled = false; btn.innerHTML = label ? '<span>'+esc(label)+'</span>' : (btn._orig || btn.innerHTML); }
+}
+function show(id){ const el = document.getElementById(id); el.style.display = 'block'; el.style.animation = 'fadeUp 0.45s ease both'; }
+function hide(id){ document.getElementById(id).style.display = 'none'; }
+
+/* ───────── Render Event Hero ───────── */
+function renderEventHero(){
+  const typeStr = String(EVENT.type || '').trim();
+  const isWebinar = typeStr === 'וובינר' || /webinar/i.test(typeStr);
+  document.getElementById('hdr-type').textContent = typeStr || 'אירוע';
+  document.getElementById('ev-hero-name').textContent = EVENT.name || '—';
+  const badge = document.getElementById('ev-hero-type');
+  badge.className = 'ev-hero-type ' + (isWebinar ? 't-webinar' : 't-event');
+  badge.innerHTML = (isWebinar
+      ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>'
+      : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 4v4M16 4v4M2 10h20"/></svg>'
+    ) + ' ' + esc(typeStr || '—');
+  const parsedDate = parseEventDate(EVENT.date);
+  if (parsedDate){
+    document.getElementById('ev-hero-day').textContent = fmtDay(parsedDate);
+    document.getElementById('ev-hero-mon').textContent = fmtMonth(parsedDate);
+    document.getElementById('ev-hero-wd').textContent  = fmtWeekday(parsedDate);
+    document.getElementById('ev-hero-date').style.display = 'flex';
+  }
+  const sH = String(EVENT.startH || '').trim();
+  const eH = String(EVENT.endH   || '').trim();
+  const timeRange   = (sH && eH) ? (sH + ' – ' + eH) : sH;
+  const dateDisplay = parsedDate ? fmtFullDate(parsedDate) : String(EVENT.date || '');
+  if (timeRange || dateDisplay){
+    document.getElementById('ev-hero-time-text').textContent = timeRange;
+    document.getElementById('ev-hero-fulldate').textContent  = dateDisplay;
+    document.getElementById('ev-hero-sep').style.display     = (timeRange && dateDisplay) ? 'inline' : 'none';
+    document.getElementById('ev-hero-time').style.display    = 'flex';
+  }
+  document.getElementById('event-record-id').value = EVENT.recordId || '';
+  document.getElementById('qr-notice').style.display = (typeStr === 'אירוע') ? 'flex' : 'none';
+}
+
+/* ═══════════════════════════════════════════════
+   ORGANIZATION DROPDOWN
+   - Populated from WH_EVENT_INIT response
+   - Search + "Other (manual entry)" support
+═══════════════════════════════════════════════ */
+const ORG = {
+  companies: [],   // [{ name, activityid }, ...]
+  selected:  null, // { name, activityid, _idx } or null
+  isManual:  false,
+  isLoaded:  false,
+  hasError:  false
+};
+
+function setOrgState(state){
+  // states: 'loading' | 'error' | 'loaded' | 'empty'
+  const loading = document.getElementById('org-loading');
+  const errorEl = document.getElementById('org-error');
+  const content = document.getElementById('org-content');
+  loading.style.display = state === 'loading' ? 'flex' : 'none';
+  errorEl.style.display = state === 'error'   ? 'block' : 'none';
+  content.style.display = (state === 'loaded' || state === 'empty') ? 'flex' : 'none';
+  if (state === 'empty'){
+    document.getElementById('org-list').innerHTML =
+      '<div class="cs-empty">לא נמצאו ארגונים. תוכלו להזין באופן ידני.</div>';
+  }
+}
+
+function toggleOrg(){
+  const t = document.getElementById('org-t'), dd = document.getElementById('org-dd');
+  if (t.classList.contains('open')){ closeOrg(); return; }
+  t.classList.add('open'); t.setAttribute('aria-expanded','true');
+  dd.style.display = 'flex'; dd.style.flexDirection = 'column';
+
+  if (!ORG.isLoaded){
+    setOrgState(ORG.hasError ? 'error' : 'loading');
+  } else if (ORG.companies.length === 0){
+    setOrgState(ORG.hasError ? 'error' : 'empty');
+  } else {
+    setOrgState('loaded');
+    renderOrgList();
+    setTimeout(() => document.getElementById('org-sh')?.focus(), 50);
+  }
+}
+function closeOrg(){
+  const t = document.getElementById('org-t');
+  if (t){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }
+  const dd = document.getElementById('org-dd');
+  if (dd) dd.style.display = 'none';
+}
+document.addEventListener('click', e => {
+  const w = document.getElementById('org-w');
+  if (w && !w.contains(e.target)) closeOrg();
+});
+
+function renderOrgList(){
+  const q = (document.getElementById('org-sh')?.value || '').trim();
+  const list = document.getElementById('org-list');
+  let items = ORG.companies;
+  if (q){
+    const lc = q.toLowerCase();
+    items = items.filter(c => c.name.includes(q) || c.name.toLowerCase().includes(lc));
+  }
+  if (!items.length){
+    list.innerHTML = '<div class="cs-empty">לא נמצאו תוצאות</div>';
+    return;
+  }
+  list.innerHTML = items.map(c => {
+    const realIdx = ORG.companies.indexOf(c);
+    const isSel = ORG.selected && ORG.selected._idx === realIdx && !ORG.isManual;
+    const chk = isSel
+      ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+      : '';
+    return '<div class="cs-item ' + (isSel?'sel':'') + '" role="option" onclick="pickOrg(' + realIdx + ')">'
+      + '<span>' + esc(c.name) + '</span>'
+      + chk
+      + '</div>';
+  }).join('');
+}
+
+function pickOrg(idx){
+  const c = ORG.companies[idx];
+  if (!c) return;
+  ORG.selected = { name: c.name, activityid: c.activityid || '', _idx: idx };
+  ORG.isManual = false;
+  const d = document.getElementById('org-d');
+  d.textContent = c.name; d.className = 'cs-v';
+  document.getElementById('org-t').classList.remove('is-err');
+  document.getElementById('ev-err-org').textContent = '';
+  document.getElementById('org-other-wrap').style.display = 'none';
+  document.getElementById('org-other-text').value = '';
+  closeOrg();
+}
+
+function pickOrgOther(){
+  ORG.selected = null;
+  ORG.isManual = true;
+  const d = document.getElementById('org-d');
+  d.textContent = 'אחר (הזנה ידנית)'; d.className = 'cs-v';
+  document.getElementById('org-t').classList.remove('is-err');
+  document.getElementById('ev-err-org').textContent = '';
+  document.getElementById('org-other-wrap').style.display = 'block';
+  closeOrg();
+  setTimeout(() => document.getElementById('org-other-text').focus(), 60);
+}
+
+/* ═══════════════════════════════════════════════
+   PAGE-LOAD WEBHOOK
+   Expected response shape:
+   [
+     {
+       "array": [ { "name": "...", "activityid": null }, ... ],
+       "__IMTAGGLENGTH__": 10
+     }
+   ]
+═══════════════════════════════════════════════ */
+async function fetchEventInit(){
+  const payload = {
+    action: 'event_page_load',
+    eventName:   EVENT.name,
+    eventType:   EVENT.type,
+    eventDate:   EVENT.date,
+    eventStartH: EVENT.startH,
+    eventEndH:   EVENT.endH,
+    eventID:     EVENT.recordId,
+    activityid:       EVENT.recordId,
+    activitytypecode: EVENT.type,
+    pageURL:    window.location.href,
+    referrer:   document.referrer || '',
+    userAgent:  navigator.userAgent,
+    loadedAt:   new Date().toISOString()
+  };
+
+  console.log('📤 Event init payload:', payload);
+
+  const ctrl  = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+
+  try {
+    const res = await fetch(WH_EVENT_INIT, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(payload),
+      signal:  ctrl.signal
+    });
+    clearTimeout(timer);
+
+    if (!res.ok){
+      console.warn('⚠️ Event init webhook returned status', res.status);
+      ORG.hasError = true; ORG.isLoaded = true;
+      refreshOpenOrgState();
+      return;
+    }
+
+    const raw = await res.text();
+    console.log('📥 Event init raw response:', raw);
+
+    let parsed = null;
+    try {
+      parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.body === 'string'){
+        try { parsed = JSON.parse(parsed.body); } catch(e){}
+      }
+    } catch(e){ parsed = raw; }
+
+    window.eventInitResponse = parsed;
+    console.log('✅ Event init parsed response:', parsed);
+
+    /* Extract company list — supports several shapes */
+    let rawCompanies = [];
+    if (Array.isArray(parsed) && parsed[0] && Array.isArray(parsed[0].array)){
+      rawCompanies = parsed[0].array;
+    } else if (parsed && Array.isArray(parsed.array)){
+      rawCompanies = parsed.array;
+    } else if (Array.isArray(parsed)){
+      rawCompanies = parsed;
+    }
+
+    ORG.companies = rawCompanies
+      .filter(c => c && typeof c.name === 'string' && c.name.trim())
+      .map(c => ({
+        name:       c.name.trim(),
+        activityid: (c.activityid !== null && c.activityid !== undefined) ? String(c.activityid) : ''
+      }));
+
+    ORG.isLoaded = true;
+    ORG.hasError = false;
+    console.log('🏢 Loaded ' + ORG.companies.length + ' organizations');
+
+    refreshOpenOrgState();
+
+  } catch (err){
+    clearTimeout(timer);
+    if (err.name === 'AbortError'){
+      console.warn('⚠️ Event init webhook timed out after', FETCH_TIMEOUT_MS, 'ms');
+    } else {
+      console.error('❌ Event init webhook failed:', err);
+    }
+    ORG.hasError = true;
+    ORG.isLoaded = true;
+    refreshOpenOrgState();
+  }
+}
+
+/* Refresh org dropdown UI if user already has it open while we were fetching */
+function refreshOpenOrgState(){
+  const t = document.getElementById('org-t');
+  if (!t || !t.classList.contains('open')) return;
+  if (ORG.hasError){
+    setOrgState('error');
+  } else if (ORG.companies.length === 0){
+    setOrgState('empty');
+  } else {
+    setOrgState('loaded');
+    renderOrgList();
+  }
+}
+
+/* ───────── Role Dropdown ───────── */
+const RL = { value:'', index:0, isManual:false };
+const ROLES = [
+  { label:'אנליסט',                idx:1 },
+  { label:'מנהל השקעות',           idx:2 },
+  { label:'מנהל מחקר',             idx:3 },
+  { label:'מנהל קרנות נאמנות',     idx:4 },
+  { label:'מנהל קופות גמל',        idx:5 },
+  { label:'סוחר',                   idx:6 },
+  { label:'מנהל נוסטרו',            idx:7 }
+];
+
+function toggleRL(){
+  const t = document.getElementById('rl-t'), dd = document.getElementById('rl-dd');
+  if (t.classList.contains('open')){ closeRL(); return; }
+  t.classList.add('open'); t.setAttribute('aria-expanded','true');
+  dd.style.display = 'flex'; dd.style.flexDirection = 'column';
+  renderRLItems();
+}
+function closeRL(){
+  const t = document.getElementById('rl-t');
+  if (t){ t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }
+  const dd = document.getElementById('rl-dd');
+  if (dd) dd.style.display = 'none';
+}
+document.addEventListener('click', e => {
+  const w = document.getElementById('rl-w');
+  if (w && !w.contains(e.target)) closeRL();
+});
+
+function renderRLItems(){
+  document.getElementById('rl-list').innerHTML = ROLES.map(r => {
+    const sel = RL.value === r.label && !RL.isManual;
+    return '<div class="cs-item ' + (sel?'sel':'') + '" role="option" onclick="pickRL(\''+ esc(r.label) +'\','+ r.idx +')">'
+      + '<span>'+ esc(r.label) +'</span>'
+      + '<span style="font-size:11px;color:'+(sel?'var(--gold)':'var(--text-dim)')+';">'+(sel?'✓':r.idx)+'</span>'
+      + '</div>';
+  }).join('');
+}
+function pickRL(label, idx){
+  RL.value = label; RL.index = idx; RL.isManual = false;
+  const d = document.getElementById('rl-d');
+  d.textContent = label; d.className = 'cs-v';
+  document.getElementById('rl-t').classList.remove('is-err');
+  document.getElementById('ev-err-role').textContent = '';
+  document.getElementById('rl-other-wrap').style.display = 'none';
+  document.getElementById('rl-other-text').value = '';
+  closeRL();
+}
+function pickRLOther(){
+  RL.value = ''; RL.index = 0; RL.isManual = true;
+  const d = document.getElementById('rl-d');
+  d.textContent = 'אחר (הזנה ידנית)'; d.className = 'cs-v';
+  document.getElementById('rl-t').classList.remove('is-err');
+  document.getElementById('ev-err-role').textContent = '';
+  document.getElementById('rl-other-wrap').style.display = 'block';
+  closeRL();
+  setTimeout(() => document.getElementById('rl-other-text').focus(), 60);
+}
+
+/* ───────── Submit ───────── */
+async function submitEventForm(){
+  if (document.getElementById('hp-website').value){
+    document.getElementById('step-form').style.display = 'none';
+    show('step-success');
+    return;
+  }
+
+  // Plain field validation (no longer includes ev-org — it's a dropdown now)
+  const FIELDS = [
+    { id:'ev-first', err:'ev-err-first', msg:'שם פרטי הוא שדה חובה.',          check:v => v.length > 0 },
+    { id:'ev-last',  err:'ev-err-last',  msg:'שם משפחה הוא שדה חובה.',         check:v => v.length > 0 },
+    { id:'ev-email', err:'ev-err-email', msg:'אנא הזינו כתובת אימייל תקינה.',  check:isEmail },
+    { id:'ev-phone', err:'ev-err-phone', msg:'אנא הזינו מספר טלפון תקין.',     check:isPhone }
+  ];
+  let valid = true;
+  FIELDS.forEach(f => {
+    const inp = document.getElementById(f.id), err = document.getElementById(f.err);
+    const ok = f.check(inp.value.trim());
+    if (!ok){ err.textContent = f.msg; inp.classList.add('is-err'); if (valid){ inp.focus(); valid = false; } }
+    else { err.textContent = ''; inp.classList.remove('is-err'); }
+    inp.oninput = function(){ this.classList.remove('is-err'); document.getElementById(f.err).textContent = ''; };
+  });
+
+  // Organization validation (with manual "Other" support)
+  const orgOtherText = document.getElementById('org-other-text').value.trim();
+  if (!ORG.selected && !ORG.isManual){
+    document.getElementById('ev-err-org').textContent = 'אנא בחרו ארגון.';
+    document.getElementById('org-t').classList.add('is-err');
+    if (valid){ document.getElementById('org-t').scrollIntoView({behavior:'smooth',block:'center'}); valid = false; }
+  } else if (ORG.isManual && !orgOtherText){
+    document.getElementById('ev-err-org').textContent = 'אנא הזינו את שם הארגון.';
+    if (valid){ document.getElementById('org-other-text').focus(); valid = false; }
+  } else {
+    document.getElementById('ev-err-org').textContent = '';
+    document.getElementById('org-t').classList.remove('is-err');
+  }
+
+  // Role validation
+  const rlOtherText = document.getElementById('rl-other-text').value.trim();
+  if (!RL.value && !RL.isManual){
+    document.getElementById('ev-err-role').textContent = 'אנא בחרו תפקיד.';
+    document.getElementById('rl-t').classList.add('is-err');
+    if (valid){ document.getElementById('rl-t').scrollIntoView({behavior:'smooth',block:'center'}); valid = false; }
+  } else if (RL.isManual && !rlOtherText){
+    document.getElementById('ev-err-role').textContent = 'אנא הזינו את התפקיד.';
+    if (valid){ document.getElementById('rl-other-text').focus(); valid = false; }
+  } else {
+    document.getElementById('ev-err-role').textContent = '';
+    document.getElementById('rl-t').classList.remove('is-err');
+  }
+
+  if (!valid) return;
+
+  const btn = document.getElementById('ev-submit-btn');
+  setBtnLoading(btn, true);
+
+  const firstName      = document.getElementById('ev-first').value.trim();
+  const lastName       = document.getElementById('ev-last').value.trim();
+  const finalRole      = RL.isManual ? rlOtherText : RL.value;
+  const finalRoleIndex = RL.isManual ? '0' : String(RL.index);
+
+  /* ── Organization payload fields ──────────────────────
+     - From list   → organization=name, organizationId=activityid, organizationCustom=''
+     - Manual ("אחר") → organization='', organizationId='', organizationCustom=text
+     - organizationIsManual: 'yes' / 'no' for easy Make routing
+     - organizationName: always populated (unified single source of truth)
+  ─────────────────────────────────────────────────────── */
+  const orgIsManual    = ORG.isManual;
+  const orgFromList    = orgIsManual ? '' : (ORG.selected?.name || '');
+  const orgIdFromList  = orgIsManual ? '' : (ORG.selected?.activityid || '');
+  const orgManualEntry = orgIsManual ? orgOtherText : '';
+  const orgUnifiedName = orgIsManual ? orgOtherText : orgFromList;
+
+  const payload = {
+    action: 'event_registration',
+    firstName, lastName, fullName: firstName + ' ' + lastName,
+
+    /* Organization — split for easy Make routing */
+    organization:         orgFromList,        // value when selected from list (empty if manual)
+    organizationId:       orgIdFromList,      // activityid from list (empty if manual)
+    organizationCustom:   orgManualEntry,     // value when manually entered (empty if from list)
+    organizationIsManual: orgIsManual ? 'yes' : 'no',
+    organizationName:     orgUnifiedName,     // always populated — easiest single source
+
+    role: finalRole,
+    roleIndex: finalRoleIndex,
+    email: document.getElementById('ev-email').value.trim(),
+    phone: document.getElementById('ev-phone').value.trim(),
+
+    eventName:   EVENT.name,
+    eventType:   EVENT.type,
+    eventDate:   EVENT.date,
+    eventStartH: EVENT.startH,
+    eventEndH:   EVENT.endH,
+    eventID:     EVENT.recordId,
+
+    activityid:       EVENT.recordId,
+    activitytypecode: EVENT.type,
+
+    submittedAt: new Date().toISOString()
+  };
+
+  console.log('📤 Event registration payload:', payload);
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(WH_EVENT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error('Server returned ' + res.status);
+
+    document.getElementById('fin-name').textContent       = payload.fullName;
+    document.getElementById('fin-org').textContent        = orgUnifiedName;
+    document.getElementById('fin-event-name').textContent = EVENT.name;
+
+    document.getElementById('step-form').style.display = 'none';
+    show('step-success');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err){
+    clearTimeout(timer);
+    const msg = err.name === 'AbortError' ? 'הבקשה ארכה זמן רב מדי. נסו שוב.' : 'שגיאה בשליחת הרישום. נסו שוב.';
+    showToast(msg, 'err');
+    setBtnLoading(btn, false, 'אשר רישום לאירוע');
+  }
+}
+
+/* ───────── Init ───────── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderEventHero();
+
+  document.getElementById('org-other-text').addEventListener('input', () => {
+    document.getElementById('ev-err-org').textContent = '';
+  });
+  document.getElementById('rl-other-text').addEventListener('input', () => {
+    document.getElementById('ev-err-role').textContent = '';
+  });
+
+  fetchEventInit();
+});
+</script>
+</body>
+</html>
